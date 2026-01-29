@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz World 2026</title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif
+        }
+
+        body {
+            background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Glow */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #00f2ff55, transparent 60%);
+            top: -200px;
+            left: -200px;
+            animation: moveGlow 10s infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes moveGlow {
+            0% {
+                transform: translate(0, 0)
+            }
+
+            100% {
+                transform: translate(300px, 200px)
+            }
+        }
+
+        /* Header */
+        header {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 600;
+            color: #00f2ff;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #00f2ff;
+            left: 0;
+            bottom: -4px;
+            transition: .3s;
+        }
+
+        nav a:hover::after {
+            width: 100%
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            background: linear-gradient(90deg, #00f2ff, #4facfe);
+            -webkit-background-clip: text;
+            /* Chrome/Safari */
+            background-clip: text;
+            /* Standard */
+            color: transparent;
+        }
+
+
+        .hero p {
+            color: #ddd;
+            max-width: 600px;
+            margin: auto;
+            font-size: 16px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            margin: 15px 10px;
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: 2px solid #00f2ff;
+            color: #00f2ff;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #00f2ff;
+            color: #000;
+            transform: scale(1.08);
+        }
+
+        .btn:active {
+            transform: scale(.95)
+        }
+
+        /* Glass Cards */
+        .section {
+            padding: 60px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: .4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .4);
+        }
+
+        .card h3 {
+            color: #00f2ff;
+            margin-bottom: 10px
+        }
+
+        /* AI Animation Circle */
+        .ai-circle {
+            width: 200px;
+            height: 200px;
+            margin: 40px auto;
+            border-radius: 50%;
+            border: 3px dashed #00f2ff;
+            animation: spin 12s linear infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            color: #00f2ff;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg)
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #aaa;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            margin-top: 40px;
+        }
+
+        /* Options & Quiz Buttons */
+        #quizBox {
+            margin-top: 30px;
+            text-align: center
+        }
+
+        .options {
+            list-style: none;
+            margin: 15px 0;
+            padding: 0
+        }
+
+        .options li {
+            margin: 8px 0
+        }
+
+        .options button {
+            width: 80%;
+            max-width: 400px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #00f2ff;
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font-size: 16px;
+            transition: .3s;
+        }
+
+        .options button:hover {
+            background: #00f2ff;
+            color: #000;
+            transform: translateY(-2px)
+        }
+
+        .options button.selected {
+            background: #00f2ff;
+            color: #000
+        }
+
+        .main-btn {
+            margin-top: 12px;
+            padding: 12px 22px;
+            border-radius: 30px;
+            border: 2px solid #00f2ff;
+            background: transparent;
+            color: #00f2ff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .main-btn:hover {
+            background: #00f2ff;
+            color: #000;
+            transform: scale(1.05)
+        }
+
+        .main-btn:active {
+            transform: scale(.95)
+        }
+
+        @media(max-width:600px) {
+            .hero h1 {
+                font-size: 28px
+            }
+
+            .options button {
+                font-size: 14px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🤖 AI Quiz World</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Features</a>
+            <a href="#">Leaderboard</a>
+            <a href="#">Start Quiz</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>भविष्य का AI क्विज प्लेटफॉर्म</h1>
+        <p>AI-Powered Learning • Smart GK Challenges • Real-Time Leaderboards • Next-Gen Competition Experience</p>
+        <div id="quizBox">
+            <button class="main-btn" onclick="startQuiz()">🚀 Start Quiz</button>
+        </div>
+        <div class="ai-circle">AI 2026</div>
+    </section>
+
+    <section class="section">
+        <div class="card">
+            <h3>🧠 AI Adaptive Questions</h3>
+            <p>सिस्टम आपकी परफॉर्मेंस के अनुसार सवालों की कठिनाई बदलता है।</p>
+        </div>
+        <div class="card">
+            <h3>⚡ Real-Time Competition</h3>
+            <p>लाइव मल्टीप्लेयर क्विज — पूरे देश के प्रतिभागियों से मुकाबला।</p>
+        </div>
+        <div class="card">
+            <h3>🏆 Smart Leaderboards</h3>
+            <p>AI आधारित रैंकिंग सिस्टम जो स्पीड और एक्यूरेसी दोनों मापता है।</p>
+        </div>
+        <div class="card">
+            <h3>🔊 Immersive Experience</h3>
+            <p>साउंड इफेक्ट्स, एनिमेशन और गेम-स्टाइल इंटरफ़ेस।</p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 AI Quiz World • Powered by priyanshu yadav(9th) 🚀
+    </footer>
+
+    <script>
+        // ---------- SOUND ----------
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+        function beep(freq, dur) { const o = audioCtx.createOscillator(); const g = audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.frequency.value = freq; o.start(); g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur / 1000); setTimeout(() => o.stop(), dur); }
+        const soundCorrect = () => beep(600, 200); const soundWrong = () => beep(200, 300); const soundStart = () => beep(400, 150);
+
+        // ---------- QUESTIONS ----------
+        // ✅ Yaha 100 questions array paste karo, jaise tumhare pehle code me tha
+        const questions = [
+            // INDIA (25)
+            { q: "भारत की राजधानी क्या है?", o: ["मुंबई", "नई दिल्ली", "कोलकाता", "चेन्नई"], a: 1 },
+            { q: "भारत का राष्ट्रीय पशु कौन है?", o: ["हाथी", "बाघ", "सिंह", "गैंडा"], a: 1 },
+            { q: "ताजमहल कहाँ स्थित है?", o: ["दिल्ली", "आगरा", "जयपुर", "लखनऊ"], a: 1 },
+            { q: "भारत का राष्ट्रीय पक्षी?", o: ["तोता", "मोर", "कबूतर", "गरुड़"], a: 1 },
+            { q: "गंगा नदी कहाँ से निकलती है?", o: ["गोमुख", "मनाली", "लेह", "शिमला"], a: 0 },
+            { q: "भारतीय संविधान कब लागू हुआ?", o: ["1947", "1950", "1952", "1949"], a: 1 },
+            { q: "भारत का राष्ट्रीय खेल (परंपरागत)?", o: ["क्रिकेट", "हॉकी", "कबड्डी", "फुटबॉल"], a: 1 },
+            { q: "भारत का सबसे बड़ा राज्य (क्षेत्रफल)?", o: ["राजस्थान", "महाराष्ट्र", "UP", "MP"], a: 0 },
+            { q: "ISRO का मुख्यालय?", o: ["दिल्ली", "बेंगलुरु", "मुंबई", "चेन्नई"], a: 1 },
+            { q: "भारतीय राष्ट्रीय ध्वज में कितने रंग हैं?", o: ["2", "3", "4", "5"], a: 1 },
+            { q: "भारत का राष्ट्रीय फल?", o: ["सेब", "केला", "आम", "संतरा"], a: 2 },
+            { q: "भारत का राष्ट्रीय फूल?", o: ["गुलाब", "कमल", "सूरजमुखी", "चंपा"], a: 1 },
+            { q: "सबसे लंबी भारतीय नदी?", o: ["यमुना", "गंगा", "गोदावरी", "नर्मदा"], a: 1 },
+            { q: "सांची स्तूप कहाँ है?", o: ["MP", "UP", "बिहार", "राजस्थान"], a: 0 },
+            { q: "भारतीय संसद के दो सदन?", o: ["लोकसभा-राज्यसभा", "सभा-परिषद", "सीनेट-कॉंग्रेस", "कोई नहीं"], a: 0 },
+            { q: "भारत का राष्ट्रीय गान किसने लिखा?", o: ["टैगोर", "गांधी", "नेहरू", "पटेल"], a: 0 },
+            { q: "कुतुब मीनार कहाँ है?", o: ["दिल्ली", "आगरा", "जयपुर", "भोपाल"], a: 0 },
+            { q: "भारत में कुल राज्य (2024)?", o: ["28", "29", "30", "27"], a: 0 },
+            { q: "सत्यमेव जयते कहाँ से लिया गया?", o: ["रामायण", "महाभारत", "उपनिषद", "वेद"], a: 2 },
+            { q: "पहला भारतीय उपग्रह?", o: ["रोहिणी", "आर्यभट्ट", "चंद्रयान", "भास्कर"], a: 1 },
+            { q: "भारतीय रिज़र्व बैंक स्थापना?", o: ["1935", "1947", "1950", "1920"], a: 0 },
+            { q: "राष्ट्रीय पशु उद्यान दिल्ली में?", o: ["अलीपुर", "नंदनकानन", "दिल्ली जू", "मैसूर जू"], a: 2 },
+            { q: "भारत का राष्ट्रीय वृक्ष?", o: ["नीम", "पीपल", "बरगद", "सागौन"], a: 2 },
+            { q: "भारत का राष्ट्रीय गीत?", o: ["जन गण मन", "वंदे मातरम्", "सारे जहाँ से अच्छा", "जय हो"], a: 1 },
+            { q: "सबसे ऊँचा भारतीय पर्वत?", o: ["K2", "कंचनजंगा", "नंदा देवी", "एवरेस्ट"], a: 1 },
+
+            // WORLD (25)
+            { q: "विश्व का सबसे बड़ा महाद्वीप?", o: ["अफ्रीका", "एशिया", "यूरोप", "ऑस्ट्रेलिया"], a: 1 },
+            { q: "संयुक्त राष्ट्र मुख्यालय?", o: ["पेरिस", "न्यूयॉर्क", "जिनेवा", "लंदन"], a: 1 },
+            { q: "सबसे बड़ा महासागर?", o: ["हिन्द", "अटलांटिक", "प्रशांत", "आर्कटिक"], a: 2 },
+            { q: "माउंट एवरेस्ट किस देश में?", o: ["भारत", "नेपाल", "चीन", "भूटान"], a: 1 },
+            { q: "सबसे बड़ी मरुभूमि?", o: ["सहारा", "थार", "गोबी", "कालाहारी"], a: 0 },
+            { q: "विश्व की सबसे लंबी नदी?", o: ["अमेज़न", "नील", "यांग्त्से", "मिसिसिपी"], a: 1 },
+            { q: "जापान की राजधानी?", o: ["टोक्यो", "सियोल", "बीजिंग", "बैंकॉक"], a: 0 },
+            { q: "फ्रांस की राजधानी?", o: ["रोम", "मैड्रिड", "पेरिस", "लिस्बन"], a: 2 },
+            { q: "सबसे अधिक जनसंख्या वाला देश?", o: ["भारत", "USA", "चीन", "रूस"], a: 0 },
+            { q: "स्टैच्यू ऑफ लिबर्टी कहाँ?", o: ["USA", "UK", "फ्रांस", "कनाडा"], a: 0 },
+            { q: "ग्रेट बैरियर रीफ?", o: ["USA", "ऑस्ट्रेलिया", "ब्राज़ील", "इंडोनेशिया"], a: 1 },
+            { q: "ओलंपिक की शुरुआत कहाँ?", o: ["रोम", "एथेंस", "पेरिस", "लंदन"], a: 1 },
+            { q: "पिरामिड कहाँ?", o: ["मेक्सिको", "पेरू", "मिस्र", "ईरान"], a: 2 },
+            { q: "सबसे ठंडा महाद्वीप?", o: ["यूरोप", "एशिया", "अंटार्कटिका", "उत्तरी अमेरिका"], a: 2 },
+            { q: "ब्राजील की राजधानी?", o: ["रियो", "ब्रासीलिया", "साओ पाउलो", "लीमा"], a: 1 },
+            { q: "विश्व स्वास्थ्य संगठन?", o: ["WHO", "UNO", "UNICEF", "IMF"], a: 0 },
+            { q: "सबसे बड़ा द्वीप?", o: ["ग्रीनलैंड", "मेडागास्कर", "न्यू गिनी", "बोर्नियो"], a: 0 },
+            { q: "सबसे अधिक बोली जाने वाली भाषा?", o: ["अंग्रेजी", "स्पेनिश", "मंदारिन", "हिंदी"], a: 2 },
+            { q: "सिडनी ओपेरा हाउस?", o: ["USA", "ऑस्ट्रेलिया", "UK", "कनाडा"], a: 1 },
+            { q: "सहारा किस महाद्वीप में?", o: ["एशिया", "अफ्रीका", "ऑस्ट्रेलिया", "द.अमेरिका"], a: 1 },
+            { q: "रूस की राजधानी?", o: ["मास्को", "सेंट पीटर्सबर्ग", "कीव", "वारसा"], a: 0 },
+            { q: "नासा किस देश की संस्था?", o: ["USA", "रूस", "चीन", "भारत"], a: 0 },
+            { q: "चीन की महान दीवार?", o: ["भारत", "जापान", "चीन", "मंगोलिया"], a: 2 },
+            { q: "विश्व बैंक मुख्यालय?", o: ["न्यूयॉर्क", "वॉशिंगटन DC", "लंदन", "पेरिस"], a: 1 },
+            { q: "UNICEF किसके लिए काम करता?", o: ["बच्चे", "स्वास्थ्य", "शांति", "व्यापार"], a: 0 },
+
+            // SCIENCE (25)
+            { q: "पानी का रासायनिक सूत्र?", o: ["H2O", "CO2", "O2", "NaCl"], a: 0 },
+            { q: "सूर्य एक क्या है?", o: ["ग्रह", "तारा", "उपग्रह", "धूमकेतु"], a: 1 },
+            { q: "मानव शरीर में हड्डियाँ?", o: ["200", "206", "210", "180"], a: 1 },
+            { q: "पृथ्वी का उपग्रह?", o: ["मंगल", "चंद्रमा", "सूर्य", "शुक्र"], a: 1 },
+            { q: "सबसे हल्की गैस?", o: ["ऑक्सीजन", "नाइट्रोजन", "हाइड्रोजन", "हीलियम"], a: 2 },
+            { q: "बल की SI इकाई?", o: ["जूल", "वाट", "न्यूटन", "पास्कल"], a: 2 },
+            { q: "मानव का रक्त समूह खोजकर्ता?", o: ["न्यूटन", "डार्विन", "लैंडस्टीनर", "एडिसन"], a: 2 },
+            { q: "सबसे कठोर पदार्थ?", o: ["लोहा", "हीरा", "सोना", "तांबा"], a: 1 },
+            { q: "DNA की आकृति?", o: ["वृत्त", "सीधी रेखा", "डबल हेलिक्स", "त्रिभुज"], a: 2 },
+            { q: "पौधे भोजन कैसे बनाते?", o: ["श्वसन", "प्रकाश संश्लेषण", "उत्सर्जन", "पाचन"], a: 1 },
+            { q: "विद्युत धारा इकाई?", o: ["वोल्ट", "एम्पीयर", "ओम", "वाट"], a: 1 },
+            { q: "सबसे बड़ा ग्रह?", o: ["पृथ्वी", "शनि", "बृहस्पति", "मंगल"], a: 2 },
+            { q: "मानव का दिमाग किससे बना?", o: ["मांसपेशी", "तंत्रिका ऊतक", "हड्डी", "रक्त"], a: 1 },
+            { q: "CO2 किसके लिए जरूरी?", o: ["जानवर", "पौधे", "मानव", "मछली"], a: 1 },
+            { q: "इलेक्ट्रॉन खोजकर्ता?", o: ["रदरफोर्ड", "थॉमसन", "बोर", "आइंस्टीन"], a: 1 },
+            { q: "सबसे तेज़ जानवर?", o: ["शेर", "चीताह", "घोड़ा", "कुत्ता"], a: 1 },
+            { q: "ध्वनि किसमें नहीं चलती?", o: ["वायु", "जल", "ठोस", "निर्वात"], a: 3 },
+            { q: "मानव हृदय में कितने कक्ष?", o: ["2", "3", "4", "5"], a: 2 },
+            { q: "ओज़ोन परत कहाँ?", o: ["क्षोभमंडल", "समताप मंडल", "आयन मंडल", "बहिर्मंडल"], a: 1 },
+            { q: "ताप की SI इकाई?", o: ["सेल्सियस", "फारेनहाइट", "केल्विन", "जूल"], a: 2 },
+            { q: "कंप्यूटर का दिमाग?", o: ["RAM", "CPU", "हार्ड डिस्क", "मॉनिटर"], a: 1 },
+            { q: "बल्ब का फिलामेंट?", o: ["तांबा", "एल्यूमिनियम", "टंगस्टन", "लोहा"], a: 2 },
+            { q: "सबसे बड़ी ग्रंथि?", o: ["थायरॉइड", "यकृत", "अग्न्याशय", "पिट्यूटरी"], a: 1 },
+            { q: "मानव में विटामिन D स्रोत?", o: ["दूध", "सूर्य प्रकाश", "फल", "सब्ज़ी"], a: 1 },
+            { q: "पृथ्वी घूमती है?", o: ["सूर्य के चारों ओर", "चंद्रमा के चारों ओर", "अपने अक्ष पर", "स्थिर है"], a: 2 },
+
+            // HISTORY (25)
+            { q: "महात्मा गांधी का जन्म वर्ष?", o: ["1869", "1872", "1857", "1885"], a: 0 },
+            { q: "भारत की आज़ादी कब मिली?", o: ["1945", "1947", "1950", "1930"], a: 1 },
+            { q: "झांसी की रानी?", o: ["लक्ष्मीबाई", "सरोजिनी", "इंदिरा", "कस्तूरबा"], a: 0 },
+            { q: "अशोक किस वंश से?", o: ["मौर्य", "गुप्त", "कुषाण", "चोल"], a: 0 },
+            { q: "कुतुब मीनार किसने बनवाई?", o: ["अकबर", "कुतुबुद्दीन ऐबक", "शाहजहाँ", "हुमायूँ"], a: 1 },
+            { q: "जलियांवाला बाग हत्याकांड?", o: ["1919", "1920", "1935", "1942"], a: 0 },
+            { q: "भारतीय राष्ट्रीय कांग्रेस स्थापना?", o: ["1885", "1905", "1857", "1920"], a: 0 },
+            { q: "मुगल साम्राज्य संस्थापक?", o: ["बाबर", "अकबर", "जहाँगीर", "औरंगज़ेब"], a: 0 },
+            { q: "शाहजहाँ ने क्या बनवाया?", o: ["लाल किला", "ताजमहल", "हुमायूँ मकबरा", "फतेहपुर सीकरी"], a: 1 },
+            { q: "1857 विद्रोह किस नाम से?", o: ["स्वतंत्रता संग्राम", "सिपाही विद्रोह", "क्रांति", "विद्रोह"], a: 1 },
+            { q: "नालंदा विश्वविद्यालय कहाँ?", o: ["बिहार", "UP", "MP", "राजस्थान"], a: 0 },
+            { q: "चंद्रगुप्त मौर्य गुरु?", o: ["आर्यभट्ट", "चाणक्य", "विवेकानंद", "कालिदास"], a: 1 },
+            { q: "अकबर का धर्म?", o: ["दीन-ए-इलाही", "इस्लाम", "हिंदू", "बौद्ध"], a: 0 },
+            { q: "फतेहपुर सीकरी किसने?", o: ["बाबर", "अकबर", "शाहजहाँ", "औरंगज़ेब"], a: 1 },
+            { q: "साइमन कमीशन विरोध नारा?", o: ["भारत छोड़ो", "साइमन गो बैक", "जय हिंद", "वंदे मातरम्"], a: 1 },
+            { q: "सुभाष चंद्र बोस नारा?", o: ["जय जवान", "जय हिंद", "दिल्ली चलो", "वंदे मातरम्"], a: 1 },
+            { q: "आर्यभट्ट किस क्षेत्र?", o: ["गणित", "चिकित्सा", "राजनीति", "साहित्य"], a: 0 },
+            { q: "हड़प्पा सभ्यता नदी?", o: ["गंगा", "सिंधु", "नर्मदा", "यमुना"], a: 1 },
+            { q: "बुद्ध का जन्म?", o: ["लुंबिनी", "कपिलवस्तु", "बोधगया", "सारनाथ"], a: 0 },
+            { q: "महावीर जैन धर्म के?", o: ["24वें तीर्थंकर", "1st", "10th", "5th"], a: 0 },
+            { q: "पहला गवर्नर जनरल?", o: ["डलहौज़ी", "कैनिंग", "बेंटिक", "कॉर्नवालिस"], a: 2 },
+            { q: "भारत छोड़ो आंदोलन?", o: ["1942", "1930", "1921", "1919"], a: 0 },
+            { q: "विक्रम संवत शुरू?", o: ["57 BC", "78 AD", "1206", "1947"], a: 0 },
+            { q: "गुप्त काल किसलिए प्रसिद्ध?", o: ["विज्ञान", "कला-साहित्य", "युद्ध", "कृषि"], a: 1 },
+            { q: "स्वामी विवेकानंद भाषण कहाँ?", o: ["लंदन", "शिकागो", "दिल्ली", "पेरिस"], a: 1 },
+        ];
+
+        // ---------- QUIZ LOGIC ----------
+        let currentQ = 0, score = 0, selected = null, quizQuestions = [];
+
+        function startQuiz() {
+            soundStart();
+            quizQuestions = [...questions]; // Randomize nahi kiya, lekin karna ho toh use shuffle
+            currentQ = 0; score = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            selected = null;
+            const q = quizQuestions[currentQ];
+            const box = document.getElementById('quizBox');
+            box.innerHTML = `<h1>🌌 AI GK Mega Quiz 2026</h1>
+  <div id="question">प्रश्न ${currentQ + 1}/${quizQuestions.length}<br>${q.q}</div>
+  <ul class="options">
+  ${q.o.map((opt, i) => `<li><button onclick="selectOption(${i},this)">${opt}</button></li>`).join('')}
+  </ul>
+  <button class="main-btn" onclick="submitAnswer()">सबमिट करें</button>`;
+        }
+
+        function selectOption(i, btn) {
+            selected = i;
+            document.querySelectorAll(".options button").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+        }
+
+        function submitAnswer() {
+            if (selected === null) { alert("उत्तर चुनें!"); return; }
+            if (selected === quizQuestions[currentQ].a) { score++; soundCorrect(); } else soundWrong();
+            currentQ++;
+            if (currentQ < quizQuestions.length) showQuestion();
+            else endQuiz();
+        }
+
+        function endQuiz() {
+            const name = prompt("अपना नाम लिखें (लीडरबोर्ड के लिए):");
+            if (name) {
+                const data = JSON.parse(localStorage.getItem("gkLeaderboard") || "[]");
+                data.push({ name, score });
+                data.sort((a, b) => b.score - a.score);
+                localStorage.setItem("gkLeaderboard", JSON.stringify(data.slice(0, 5)));
+            }
+            const box = document.getElementById('quizBox');
+            box.innerHTML = `<h1>क्विज समाप्त 🎉</h1><p>आपका स्कोर: <b>${score}/${quizQuestions.length}</b></p>
+  <button class="main-btn" onclick="startQuiz()">फिर से खेलें</button>`;
+        }
+    </script>
+
+</body>
+
+</html>
